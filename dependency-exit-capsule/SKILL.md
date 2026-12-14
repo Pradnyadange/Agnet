@@ -12,7 +12,17 @@ Point this skill at a Python repository. It finds dependencies with risk indicat
 - When planning a safe deprecation or replacement of a third-party dependency.
 - When generating tamper-evident evidence packages (junit XML, pip check, AST blast radius) before merging a migration PR.
 
-## Exact Commands & Steps
+## Core Rules
+- **Never Modify the Target Repository**: Never edit, commit, or write files inside the analysed target repository. All analysis, AST scanning, and capsule generation operate on read-only inputs or isolated temporary copies.
+- **OBSERVED vs AI-GENERATED Labelling**: Every fact from static analysis, PyPI metadata, AST scans, and test execution must be placed in `observed` (labelled `OBSERVED`). All model-proposed replacements, migration steps, and gap analyses must be placed in `ai_generated` (labelled `AI-GENERATED`, never presented as verified fact).
+- **Static Mode**: In static mode, never execute code from the analysed repository.
+
+## Exact Commands & Steps (Relative to Skill Folder)
+
+### Quick End-to-End Pipeline (Static Mode)
+```bash
+python scripts/run_pipeline.py --repo-url https://github.com/rishrek/LinkWatch --offline --all-deps
+```
 
 ### Step 1: Scan Risk Indicators
 Scan `requirements*.txt` and `pyproject.toml` against PyPI JSON endpoints:
