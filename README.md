@@ -54,3 +54,15 @@ View the dashboard at `http://localhost:8501`.
 2. **Python Only**: The AST mapper and test harness are specialized for Python projects.
 3. **Model Quality & Validation Gate**: Small local models can propose weak or incomplete replacements; the validation gate (`sys.stdlib_module_names`, API symbol coverage check, and pytest diffs) determines acceptance, not model confidence.
 4. **Display Only**: The viewer displays saved runs and integrity manifests. It does not perform live repo modifications or auto-merges.
+
+## Deployment, Rate Limits & Cost Safety
+
+- **Deployable Web Service**:
+  ```bash
+  cd dependency-exit-capsule
+  streamlit run app.py --server.headless true --server.port $PORT
+  ```
+- **API Keys & Secrets**: Never commit API keys or `.env` files (`.env` is gitignored). Optional tokens (such as `GITHUB_TOKEN`) are read from environment variables only and redacted from prompts/logs.
+- **Rate Limits & No Surprise Charges**:
+  - PyPI lookups are bounded (`pypi_max_workers: 8`, `pypi_retry_attempts: 3`, `pypi_backoff_seconds: 1.5`) and dependency analysis is capped at `max_dependencies_hard: 100` in `dependency-exit-capsule/references/risk_policy.json`.
+  - Default inference uses local Ollama or `--offline` rule-based fallback, so no paid cloud API calls are made unless explicitly configured.
