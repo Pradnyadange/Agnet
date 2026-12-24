@@ -1,0 +1,603 @@
+{
+  "dependency": "fastapi",
+  "files_scanned": 403,
+  "dynamic_imports": [
+    "gpt_researcher/llm_provider/generic/base.py:419 (importlib.import_module)",
+    "tests/backend/test_report_chat_route_uniqueness.py:29 (importlib.import_module)",
+    "tests/test_report_generation_available_images.py:38 (__import__)",
+    "tests/test_retriever_requires_scraping.py:128 (importlib.import_module)",
+    "tests/test_websocket_manager.py:75 (importlib.import_module)",
+    "tests/test_websocket_manager.py:80 (importlib.import_module)",
+    "tests/test_websocket_manager.py:84 (importlib.import_module)"
+  ],
+  "usage_locations": [
+    {
+      "file": "backend/chat/chat.py",
+      "line": 4,
+      "symbol": "fastapi.WebSocket",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/report_type/basic_report/basic_report.py",
+      "line": 3,
+      "symbol": "fastapi.WebSocket",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/report_type/deep_research/example.py",
+      "line": 2,
+      "symbol": "fastapi.WebSocket",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/report_type/detailed_report/detailed_report.py",
+      "line": 5,
+      "symbol": "fastapi.WebSocket",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 13,
+      "symbol": "fastapi.FastAPI",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 13,
+      "symbol": "fastapi.Request",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 13,
+      "symbol": "fastapi.WebSocket",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 13,
+      "symbol": "fastapi.WebSocketDisconnect",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 13,
+      "symbol": "fastapi.Form",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 13,
+      "symbol": "fastapi.HTTPException",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 13,
+      "symbol": "fastapi.Body",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 17,
+      "symbol": "fastapi.responses.HTMLResponse",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 17,
+      "symbol": "fastapi.responses.RedirectResponse",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 17,
+      "symbol": "fastapi.responses.FileResponse",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 18,
+      "symbol": "fastapi.staticfiles.StaticFiles",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 19,
+      "symbol": "fastapi.templating.Jinja2Templates",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 41,
+      "symbol": "FastAPI",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 53,
+      "symbol": "Jinja2Templates",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 54,
+      "symbol": "StaticFiles",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 101,
+      "symbol": "HTTPException",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 117,
+      "symbol": "HTTPException",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 135,
+      "symbol": "HTTPException",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 310,
+      "symbol": "Form",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 333,
+      "symbol": "RedirectResponse",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 342,
+      "symbol": "RedirectResponse",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 350,
+      "symbol": "RedirectResponse",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 357,
+      "symbol": "RedirectResponse",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 394,
+      "symbol": "HTTPException",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 438,
+      "symbol": "HTTPException",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 506,
+      "symbol": "Body",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 517,
+      "symbol": "HTTPException",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 600,
+      "symbol": "Body",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 609,
+      "symbol": "HTTPException",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 716,
+      "symbol": "Body",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 727,
+      "symbol": "HTTPException",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 816,
+      "symbol": "Body",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 838,
+      "symbol": "Body",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 841,
+      "symbol": "HTTPException",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 844,
+      "symbol": "Body",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 868,
+      "symbol": "Body",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 924,
+      "symbol": "Body",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/auth.py",
+      "line": 10,
+      "symbol": "fastapi.APIRouter",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/auth.py",
+      "line": 10,
+      "symbol": "fastapi.HTTPException",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/auth.py",
+      "line": 10,
+      "symbol": "fastapi.Request",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/auth.py",
+      "line": 11,
+      "symbol": "fastapi.responses.RedirectResponse",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/auth.py",
+      "line": 15,
+      "symbol": "APIRouter",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/auth.py",
+      "line": 30,
+      "symbol": "HTTPException",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/auth.py",
+      "line": 45,
+      "symbol": "RedirectResponse",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/auth.py",
+      "line": 57,
+      "symbol": "RedirectResponse",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/auth.py",
+      "line": 62,
+      "symbol": "HTTPException",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/auth.py",
+      "line": 74,
+      "symbol": "RedirectResponse",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/auth.py",
+      "line": 80,
+      "symbol": "RedirectResponse",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/auth.py",
+      "line": 98,
+      "symbol": "RedirectResponse",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/graph.py",
+      "line": 6,
+      "symbol": "fastapi.APIRouter",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/graph.py",
+      "line": 6,
+      "symbol": "fastapi.Request",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/graph.py",
+      "line": 7,
+      "symbol": "fastapi.responses.HTMLResponse",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/graph.py",
+      "line": 12,
+      "symbol": "APIRouter",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/pr.py",
+      "line": 6,
+      "symbol": "fastapi.APIRouter",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/pr.py",
+      "line": 6,
+      "symbol": "fastapi.Body",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/pr.py",
+      "line": 9,
+      "symbol": "APIRouter",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/pr.py",
+      "line": 27,
+      "symbol": "Body",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/webhooks.py",
+      "line": 8,
+      "symbol": "fastapi.APIRouter",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/webhooks.py",
+      "line": 8,
+      "symbol": "fastapi.BackgroundTasks",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/webhooks.py",
+      "line": 8,
+      "symbol": "fastapi.Header",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/webhooks.py",
+      "line": 8,
+      "symbol": "fastapi.HTTPException",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/webhooks.py",
+      "line": 8,
+      "symbol": "fastapi.Request",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/webhooks.py",
+      "line": 14,
+      "symbol": "APIRouter",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/webhooks.py",
+      "line": 31,
+      "symbol": "Header",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/webhooks.py",
+      "line": 32,
+      "symbol": "Header",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/webhooks.py",
+      "line": 33,
+      "symbol": "Header",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/webhooks.py",
+      "line": 40,
+      "symbol": "HTTPException",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/workers/queue.py",
+      "line": 6,
+      "symbol": "fastapi.BackgroundTasks",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/server_utils.py",
+      "line": 3,
+      "symbol": "fastapi.WebSocket",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/server_utils.py",
+      "line": 3,
+      "symbol": "fastapi.WebSocketDisconnect",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/websocket_manager.py",
+      "line": 4,
+      "symbol": "fastapi.WebSocket",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/websocket_manager.py",
+      "line": 4,
+      "symbol": "fastapi.WebSocketDisconnect",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/backend/test_self_hosted_frontend_assets.py",
+      "line": 4,
+      "symbol": "fastapi.testclient.TestClient",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/backend/test_self_hosted_frontend_assets.py",
+      "line": 33,
+      "symbol": "TestClient",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/backend/test_websocket_disconnect_cleanup.py",
+      "line": 6,
+      "symbol": "fastapi.testclient.TestClient",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/backend/test_websocket_disconnect_cleanup.py",
+      "line": 25,
+      "symbol": "TestClient",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_logging.py",
+      "line": 3,
+      "symbol": "fastapi.WebSocket",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_logging_output.py",
+      "line": 6,
+      "symbol": "fastapi.WebSocket",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_security_fix.py",
+      "line": 13,
+      "symbol": "fastapi.HTTPException",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_security_fix.py",
+      "line": 14,
+      "symbol": "fastapi.responses.JSONResponse",
+      "kind": "import",
+      "covered_by_tests": false
+    }
+  ]
+}

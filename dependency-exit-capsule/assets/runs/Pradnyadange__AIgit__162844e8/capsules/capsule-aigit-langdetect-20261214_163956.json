@@ -1,0 +1,151 @@
+{
+  "schema_version": "2.0.0",
+  "capsule_id": "capsule-aigit-langdetect-20261214_163956",
+  "generated_at": "2026-12-14T16:39:56.686258+00:00",
+  "capsule_type": "unused_dependency",
+  "action": "replace",
+  "action_reason": "no release in 2047 days (threshold 730)",
+  "target_repo": {
+    "name": "AIgit",
+    "url": "https://github.com/Pradnyadange/AIgit",
+    "commit_sha": "162844e8355c8f523f3487aafa2b83d0cafee68f",
+    "python_version": "3.12.10"
+  },
+  "maintenance_problem": "Dependency 'langdetect' analyzed during static risk triage. Action: replace. no release in 2047 days (threshold 730)",
+  "dependency": {
+    "name": "langdetect",
+    "declared_specifier": ">=1.0.9",
+    "declared_in": [
+      "pyproject.toml"
+    ],
+    "scope": "runtime",
+    "required_by": [
+      "unstructured"
+    ]
+  },
+  "observed": {
+    "risk_indicators": [
+      {
+        "id": "days_since_release",
+        "value": 2047,
+        "source_url": "https://pypi.org/pypi/langdetect/json",
+        "fetched_at": "2026-12-14T16:39:25.384059+00:00"
+      },
+      {
+        "id": "yanked",
+        "value": false,
+        "source_url": "https://pypi.org/pypi/langdetect/json",
+        "fetched_at": "2026-12-14T16:39:25.384059+00:00"
+      }
+    ],
+    "scan": {
+      "files_scanned": 403,
+      "dynamic_imports": [
+        "gpt_researcher/llm_provider/generic/base.py:419 (importlib.import_module)",
+        "tests/backend/test_report_chat_route_uniqueness.py:29 (importlib.import_module)",
+        "tests/test_report_generation_available_images.py:38 (__import__)",
+        "tests/test_retriever_requires_scraping.py:128 (importlib.import_module)",
+        "tests/test_websocket_manager.py:75 (importlib.import_module)",
+        "tests/test_websocket_manager.py:80 (importlib.import_module)",
+        "tests/test_websocket_manager.py:84 (importlib.import_module)"
+      ]
+    },
+    "usage_locations": [],
+    "test_results": {
+      "baseline": {
+        "passed": 0,
+        "failed": 0,
+        "junit_path": "n/a"
+      },
+      "candidate": {
+        "passed": 0,
+        "failed": 0,
+        "junit_path": "n/a"
+      },
+      "new_failures": [],
+      "pip_check": {
+        "baseline": "Tests not run in static analyze mode.",
+        "candidate": "Tests not run in static analyze mode."
+      }
+    },
+    "evidence": [
+      {
+        "path": "assets/runs/Pradnyadange__AIgit__162844e8/evidence/langdetect_raw_model_response.json",
+        "sha256": "15159d0ea3a893f85b3df9197421246eaee9e4642aeca1a430df9c6736e923f2",
+        "command": "ollama run gemma2:2b",
+        "exit_code": 0,
+        "captured_at": "2026-12-14T16:39:56.686258+00:00"
+      }
+    ],
+    "trust_check": {
+      "skipped": false,
+      "candidate_name": "langdetect",
+      "candidate_type": "pypi",
+      "first_release_date": "2014-05-14T00:28:13.256342Z",
+      "release_count": 11,
+      "last_release_date": "2021-05-07T07:54:13.562344Z",
+      "project_urls": {
+        "Homepage": "https://github.com/Mimino666/langdetect"
+      },
+      "has_source_repo_url": true,
+      "min_edit_distance_to_popular": 7,
+      "closest_popular_package": "pytest",
+      "needs_human_review": false,
+      "reasons": []
+    },
+    "secret_redactions_count": 0
+  },
+  "ai_generated": {
+    "proposed_replacement": {
+      "name": "langdetect",
+      "type": "pypi"
+    },
+    "migration_steps": [
+      "Upgrade `langdetect` to the latest version (e.g., 3.0.1) available on PyPI.",
+      "Identify specific use cases of `langdetect` in the application and refactor them where possible to leverage the benefits of the stdlib alternative."
+    ],
+    "suggested_tests": [
+      "Write unit tests for the `langdetect` module to ensure its correct usage after the migration."
+    ],
+    "gap_analysis": [
+      "Potential incompatibility 1: Verify that the standard library replacement for `langdetect` handles all use cases."
+    ],
+    "provenance": {
+      "provider": "ollama",
+      "model_id": "gemma2:2b",
+      "model_license_name": "Gemma Terms of Use ",
+      "model_card_url": "https://ollama.com/library/gemma2",
+      "prompt_sha256": "64600ec67501c3293a80b900cbcba9b651de2a9cec192a2330fe73b99cd51474",
+      "raw_response_path": "assets/runs/Pradnyadange__AIgit__162844e8/evidence/langdetect_raw_model_response.json",
+      "secret_redactions_count": 0,
+      "trust_check": {
+        "skipped": false,
+        "candidate_name": "langdetect",
+        "candidate_type": "pypi",
+        "first_release_date": "2014-05-14T00:28:13.256342Z",
+        "release_count": 11,
+        "last_release_date": "2021-05-07T07:54:13.562344Z",
+        "project_urls": {
+          "Homepage": "https://github.com/Mimino666/langdetect"
+        },
+        "has_source_repo_url": true,
+        "min_edit_distance_to_popular": 7,
+        "closest_popular_package": "pytest",
+        "needs_human_review": false,
+        "reasons": []
+      },
+      "validation": {
+        "passed": true,
+        "api_coverage": 1.0,
+        "rejected_candidates": []
+      }
+    }
+  },
+  "status": "not_run",
+  "status_reason": "stale_replace",
+  "limitations": [
+    "Static analysis mode only: test execution not run.",
+    "Public repositories and Python projects only.",
+    "Small models can propose weak replacements; validation gate determines acceptance."
+  ]
+}

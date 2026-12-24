@@ -1,0 +1,407 @@
+{
+  "dependency": "pydantic",
+  "files_scanned": 403,
+  "dynamic_imports": [
+    "gpt_researcher/llm_provider/generic/base.py:419 (importlib.import_module)",
+    "tests/backend/test_report_chat_route_uniqueness.py:29 (importlib.import_module)",
+    "tests/test_report_generation_available_images.py:38 (__import__)",
+    "tests/test_retriever_requires_scraping.py:128 (importlib.import_module)",
+    "tests/test_websocket_manager.py:75 (importlib.import_module)",
+    "tests/test_websocket_manager.py:80 (importlib.import_module)",
+    "tests/test_websocket_manager.py:84 (importlib.import_module)"
+  ],
+  "usage_locations": [
+    {
+      "file": "backend/server/app.py",
+      "line": 20,
+      "symbol": "pydantic.BaseModel",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 20,
+      "symbol": "pydantic.Field",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 139,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 140,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 144,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 145,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 149,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 153,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/app.py",
+      "line": 154,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/config.py",
+      "line": 10,
+      "symbol": "pydantic.Field",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/config.py",
+      "line": 24,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/config.py",
+      "line": 33,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/config.py",
+      "line": 41,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/config.py",
+      "line": 50,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/config.py",
+      "line": 55,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/config.py",
+      "line": 56,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/config.py",
+      "line": 57,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/config.py",
+      "line": 58,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/config.py",
+      "line": 63,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/config.py",
+      "line": 71,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/config.py",
+      "line": 76,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/config.py",
+      "line": 81,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/config.py",
+      "line": 82,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/config.py",
+      "line": 87,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/pr.py",
+      "line": 7,
+      "symbol": "pydantic.BaseModel",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/pr.py",
+      "line": 7,
+      "symbol": "pydantic.Field",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/pr.py",
+      "line": 17,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/pr.py",
+      "line": 18,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/pr.py",
+      "line": 19,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/pr.py",
+      "line": 20,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/pr.py",
+      "line": 21,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/pr.py",
+      "line": 22,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/routes/pr.py",
+      "line": 23,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/schemas.py",
+      "line": 10,
+      "symbol": "pydantic.BaseModel",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/schemas.py",
+      "line": 10,
+      "symbol": "pydantic.Field",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/schemas.py",
+      "line": 21,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/schemas.py",
+      "line": 22,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/schemas.py",
+      "line": 31,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/schemas.py",
+      "line": 32,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/schemas.py",
+      "line": 33,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/schemas.py",
+      "line": 34,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/schemas.py",
+      "line": 47,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/schemas.py",
+      "line": 48,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/schemas.py",
+      "line": 49,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/schemas.py",
+      "line": 50,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/schemas.py",
+      "line": 55,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/schemas.py",
+      "line": 64,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/schemas.py",
+      "line": 65,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/schemas.py",
+      "line": 66,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/schemas.py",
+      "line": 88,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/schemas.py",
+      "line": 92,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/schemas.py",
+      "line": 93,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "gpt_researcher/utils/validators.py",
+      "line": 5,
+      "symbol": "pydantic.BaseModel",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "gpt_researcher/utils/validators.py",
+      "line": 5,
+      "symbol": "pydantic.Field",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "gpt_researcher/utils/validators.py",
+      "line": 14,
+      "symbol": "Field",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "json_schema_generator.py",
+      "line": 3,
+      "symbol": "pydantic.BaseModel",
+      "kind": "import",
+      "covered_by_tests": false
+    }
+  ]
+}

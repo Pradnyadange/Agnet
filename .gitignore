@@ -10,3 +10,4 @@ targets/
 scratch/
 work/
 .env
+hermes-agent-test/
