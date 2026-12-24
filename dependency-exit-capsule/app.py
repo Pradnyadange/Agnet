@@ -428,6 +428,9 @@ with tabs[0]:
         with col_poll:
             if st.button("🔄 Refresh Progress"):
                 st.rerun()
+        # Auto-poll every 3 seconds while pipeline is running
+        time.sleep(3)
+        st.rerun()
 
     elif curr_status == "complete":
         final_dir_str = st.session_state.get("pipeline_run_dir")
@@ -461,17 +464,23 @@ with tabs[0]:
                 st.rerun()
 
     elif curr_status == "error":
-        st.error(f"❌ **Pipeline Execution Failed** (Exit Code: `{st.session_state.get('pipeline_exit_code')}`)")
-        if st.session_state.get("pipeline_error_msg"):
-            st.error(f"Error: {st.session_state.get('pipeline_error_msg')}")
+        exit_code = st.session_state.get("pipeline_exit_code")
+        log_events = parse_run_log(log_file_p).get("events", []) if (log_file_p and log_file_p.exists()) else []
+        last_msg = log_events[-1].get("message", "") if log_events else ""
+        if exit_code == 3:
+            st.warning(f"⚠️ **Dependency Cap Exceeded** (Exit Code: 3): {last_msg or 'Repository exceeds the hard maximum dependency limit. Enable Analyze all dependencies or select a subset.'}")
+        elif exit_code == 2:
+            st.warning(f"⚠️ **Unsupported Repository** (Exit Code: 2): {last_msg or 'No supported Python dependency manifests found.'}")
+        else:
+            st.error(f"❌ **Pipeline Execution Failed** (Exit Code: `{exit_code}`)")
+            if st.session_state.get("pipeline_error_msg"):
+                st.error(f"Error: {st.session_state.get('pipeline_error_msg')}")
         if st.session_state.get("pipeline_stderr"):
             st.markdown("#### Stderr (Last 30 lines):")
             st.code(st.session_state["pipeline_stderr"])
-        if log_file_p and log_file_p.exists():
-            log_data = parse_run_log(log_file_p)
-            events = log_data.get("events", [])
-            with st.expander(f"View Run Log ({len(events)} events)"):
-                for ev in events:
+        if log_events:
+            with st.expander(f"View Run Log ({len(log_events)} events)"):
+                for ev in log_events:
                     st.write(f"**[{ev.get('step', '').upper()}]** {ev.get('message', '')}")
 
     else:
@@ -955,22 +964,24 @@ with tabs[3]:
         "Interactive dependency blast radius showing direct AST usage call sites and affected modules."
     )
 
-    # Build graph data directly from capsule usage locations or precomputed graph.json
+    # Build graph data for the active run/dependency (never fall back to unrelated assets/graph.json)
     dep_name_active = current_capsule["dependency"]["name"]
     graph_json_p = current_run_path / "graph.json" if current_run_path else None
-    if not graph_json_p or not graph_json_p.exists():
-        graph_json_p = BASE_DIR / "assets" / "graph.json"
 
     graph_data = None
-    if graph_json_p.exists():
+    if graph_json_p and graph_json_p.exists():
         try:
-            graph_data = json.loads(graph_json_p.read_text(encoding="utf-8"))
+            candidate_graph = json.loads(graph_json_p.read_text(encoding="utf-8"))
+            # Only use precomputed graph.json if it actually contains the active dependency
+            node_ids = {n.get("id") for n in candidate_graph.get("nodes", [])}
+            if dep_name_active in node_ids:
+                graph_data = candidate_graph
         except Exception:
             pass
 
+    usage_locs = current_capsule["observed"].get("usage_locations", [])
     if not graph_data or not graph_data.get("nodes"):
-        # Construct graph data directly from capsule usage locations
-        usage_locs = current_capsule["observed"].get("usage_locations", [])
+        # Construct graph data directly from the active capsule's AST usage locations
         nodes_dict = {}
         edges_list = []
         direct_files = set()
@@ -995,7 +1006,11 @@ with tabs[3]:
                     "in_degree": 0,
                     "test_status": "covered_and_passing" if u.get("covered_by_tests") else "not_covered"
                 }
-            edges_list.append({"from": f, "to": dep_name_active})
+            edges_list.append({
+                "from": f,
+                "to": dep_name_active,
+                "label": f"{u.get('symbol', 'import')} (L{u.get('line', '?')})"
+            })
             nodes_dict[dep_name_active]["in_degree"] += 1
 
         graph_data = {
@@ -1008,9 +1023,33 @@ with tabs[3]:
             "edges": edges_list
         }
 
+    # Summary metrics & legend for clarity
+    covered_sites = sum(1 for u in usage_locs if u.get("covered_by_tests"))
+    m1, m2, m3 = st.columns(3)
+    with m1:
+        render_stat_card("Target Dependency", dep_name_active)
+    with m2:
+        render_stat_card("Affected Source Files", graph_data.get("file_count", 0))
+    with m3:
+        render_stat_card("AST Usage Sites (Covered)", f"{len(usage_locs)} ({covered_sites} covered)")
+
+    st.markdown(
+        "<div style='font-size:0.85rem; color:#94a3b8; margin:8px 0 12px 0;'>"
+        "<strong>Legend:</strong> "
+        "<span style='color:#f59e0b;'>● Orange oval</span> = target dependency &nbsp;|&nbsp; "
+        "<span style='color:#4ade80;'>■ Green box</span> = file covered by tests &nbsp;|&nbsp; "
+        "<span style='color:#f87171;'>■ Red/Amber box</span> = uncovered file &nbsp;|&nbsp; "
+        "<code>file → dependency</code> = direct AST import/call"
+        "</div>",
+        unsafe_allow_html=True
+    )
+
     with st.container():
         st.markdown("#### Interactive Network View")
-        render_graph_network(graph_data, dep_name_active)
+        if not usage_locs and graph_data.get("file_count", 0) == 0:
+            st.info(f"No Python AST usages found for `{dep_name_active}` — 0 source files import or call it.")
+        else:
+            render_graph_network(graph_data, dep_name_active)
 
     with st.expander("Fallback List View (Plain Accessible View)"):
         st.markdown("**All Nodes:**")

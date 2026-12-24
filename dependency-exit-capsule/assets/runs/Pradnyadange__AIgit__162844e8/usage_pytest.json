@@ -1,0 +1,722 @@
+{
+  "dependency": "pytest",
+  "files_scanned": 403,
+  "dynamic_imports": [
+    "gpt_researcher/llm_provider/generic/base.py:419 (importlib.import_module)",
+    "tests/backend/test_report_chat_route_uniqueness.py:29 (importlib.import_module)",
+    "tests/test_report_generation_available_images.py:38 (__import__)",
+    "tests/test_retriever_requires_scraping.py:128 (importlib.import_module)",
+    "tests/test_websocket_manager.py:75 (importlib.import_module)",
+    "tests/test_websocket_manager.py:80 (importlib.import_module)",
+    "tests/test_websocket_manager.py:84 (importlib.import_module)"
+  ],
+  "usage_locations": [
+    {
+      "file": "backend/server/devagent/tests/test_auth.py",
+      "line": 6,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/tests/test_endpoints.py",
+      "line": 6,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/tests/test_graph.py",
+      "line": 4,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/tests/test_pr.py",
+      "line": 4,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "backend/server/devagent/tests/test_webhooks.py",
+      "line": 8,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/backend/test_report_chat_route_uniqueness.py",
+      "line": 9,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/backend/test_report_chat_route_uniqueness.py",
+      "line": 17,
+      "symbol": "fixture",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/backend/test_write_md_to_pdf_filename.py",
+      "line": 8,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/backend/test_write_md_to_pdf_filename.py",
+      "line": 19,
+      "symbol": "skip",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/chat/test_chat_search_sources.py",
+      "line": 7,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/chat/test_chat_search_sources.py",
+      "line": 73,
+      "symbol": "parametrize",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/documents-report-source.py",
+      "line": 3,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/documents-report-source.py",
+      "line": 27,
+      "symbol": "parametrize",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/documents-report-source.py",
+      "line": 54,
+      "symbol": "main",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/report-types.py",
+      "line": 3,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/report-types.py",
+      "line": 17,
+      "symbol": "parametrize",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/report-types.py",
+      "line": 47,
+      "symbol": "main",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/skills/test_deep_research_empty_results.py",
+      "line": 7,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/skills/test_deep_research_zero_queries.py",
+      "line": 5,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/skills/test_tavily_mcp_dedupe.py",
+      "line": 6,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_agent_creator_json_shape.py",
+      "line": 14,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_agent_creator_json_shape.py",
+      "line": 35,
+      "symbol": "fixture",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_agent_creator_json_shape.py",
+      "line": 41,
+      "symbol": "parametrize",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_agent_creator_json_shape.py",
+      "line": 75,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_arxiv_scraper.py",
+      "line": 7,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_construct_subtopics_error_log.py",
+      "line": 13,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_context_compressor_source_url.py",
+      "line": 6,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_convert_env_value_json_repair.py",
+      "line": 3,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_convert_env_value_json_repair.py",
+      "line": 20,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_convert_env_value_json_repair.py",
+      "line": 25,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_convert_env_value_optional.py",
+      "line": 4,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_convert_env_value_optional.py",
+      "line": 9,
+      "symbol": "parametrize",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_create_agent_json_repair_primary.py",
+      "line": 6,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_deep_research_parsing.py",
+      "line": 4,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_deep_research_parsing.py",
+      "line": 52,
+      "symbol": "parametrize",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_deep_research_parsing.py",
+      "line": 138,
+      "symbol": "parametrize",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_deep_research_parsing.py",
+      "line": 162,
+      "symbol": "parametrize",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_deep_research_parsing.py",
+      "line": 213,
+      "symbol": "parametrize",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_empty_source_urls_notification.py",
+      "line": 19,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_firecrawl_concurrency.py",
+      "line": 13,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_firecrawl_concurrency.py",
+      "line": 18,
+      "symbol": "fixture",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_google_youtube_host_case.py",
+      "line": 4,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_google_youtube_host_case.py",
+      "line": 9,
+      "symbol": "parametrize",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_image_generator_json_repair.py",
+      "line": 5,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_jev_context_filter.py",
+      "line": 9,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_jev_context_filter.py",
+      "line": 71,
+      "symbol": "approx",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_jev_context_filter.py",
+      "line": 118,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_jev_context_filter.py",
+      "line": 125,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_jev_context_filter.py",
+      "line": 131,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_jev_context_filter.py",
+      "line": 153,
+      "symbol": "parametrize",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_llm_kwargs_override.py",
+      "line": 7,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_llm_max_tokens.py",
+      "line": 3,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_llm_max_tokens.py",
+      "line": 35,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_logging.py",
+      "line": 1,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_logging_output.py",
+      "line": 1,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_mcp_client_uppercase_url_schemes.py",
+      "line": 1,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_mcp_client_uppercase_url_schemes.py",
+      "line": 6,
+      "symbol": "parametrize",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_mcp_tool_selector_json_repair.py",
+      "line": 5,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_multi_agents_draft_revisions.py",
+      "line": 4,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_multi_agents_draft_revisions.py",
+      "line": 24,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_multi_agents_fact_revisions.py",
+      "line": 3,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_multi_agents_fact_revisions.py",
+      "line": 23,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_multi_agents_plan_revisions.py",
+      "line": 4,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_multi_agents_plan_revisions.py",
+      "line": 31,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_none_accept_sentinels.py",
+      "line": 10,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_rate_limiter_configure.py",
+      "line": 9,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_rate_limiter_configure.py",
+      "line": 39,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_rate_limiter_configure.py",
+      "line": 45,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_research_conductor_complement_context.py",
+      "line": 4,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_research_conductor_complement_context.py",
+      "line": 13,
+      "symbol": "parametrize",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_researcher_logging.py",
+      "line": 1,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_researcher_logging.py",
+      "line": 71,
+      "symbol": "main",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_retriever_plugins.py",
+      "line": 5,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_retriever_requires_scraping.py",
+      "line": 16,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_retriever_requires_scraping.py",
+      "line": 112,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_retriever_requires_scraping.py",
+      "line": 116,
+      "symbol": "parametrize",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_security_fix.py",
+      "line": 8,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_security_fix.py",
+      "line": 20,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_security_fix.py",
+      "line": 48,
+      "symbol": "skip",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_security_fix.py",
+      "line": 64,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_security_fix.py",
+      "line": 67,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_security_fix.py",
+      "line": 104,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_security_fix.py",
+      "line": 107,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_security_fix.py",
+      "line": 112,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_security_fix.py",
+      "line": 115,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_security_fix.py",
+      "line": 118,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_security_fix.py",
+      "line": 125,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_security_fix.py",
+      "line": 151,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_security_fix.py",
+      "line": 165,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_security_fix.py",
+      "line": 169,
+      "symbol": "skip",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_security_fix.py",
+      "line": 225,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_security_fix.py",
+      "line": 238,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_security_fix.py",
+      "line": 378,
+      "symbol": "main",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_source_curator_json_parsing.py",
+      "line": 15,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_url_security.py",
+      "line": 12,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_url_security.py",
+      "line": 23,
+      "symbol": "parametrize",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_url_security.py",
+      "line": 37,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_url_security.py",
+      "line": 44,
+      "symbol": "parametrize",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_url_security.py",
+      "line": 59,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/test_url_security.py",
+      "line": 76,
+      "symbol": "raises",
+      "kind": "call",
+      "covered_by_tests": false
+    },
+    {
+      "file": "tests/vector-store.py",
+      "line": 2,
+      "symbol": "pytest",
+      "kind": "import",
+      "covered_by_tests": false
+    }
+  ]
+}

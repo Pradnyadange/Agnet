@@ -899,6 +899,14 @@ def main():
 
         cache_file.write_text(cache_key, encoding="utf-8")
 
+        # Optional Supabase persistence (no-op unless SUPABASE_URL & SUPABASE_KEY are set)
+        try:
+            from supabase_store import is_configured as sb_configured, save_run_to_supabase
+            if sb_configured():
+                save_run_to_supabase(run_dir)
+        except Exception as sb_err:
+            emit_progress("supabase", "warning", f"Supabase sync skipped: {sb_err}")
+
         emit_progress(
             "pipeline", "completed",
             f"Analysis complete. {len(built_capsules)} capsules built and sealed in assets/runs/{run_folder_name}/",

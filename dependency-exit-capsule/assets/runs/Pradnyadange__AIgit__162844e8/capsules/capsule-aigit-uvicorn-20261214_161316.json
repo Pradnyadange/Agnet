@@ -1,0 +1,164 @@
+{
+  "schema_version": "2.0.0",
+  "capsule_id": "capsule-aigit-uvicorn-20261214_161316",
+  "generated_at": "2026-12-14T16:13:16.926108+00:00",
+  "capsule_type": "no_action",
+  "action": "no_action",
+  "action_reason": "healthy and current",
+  "target_repo": {
+    "name": "AIgit",
+    "url": "https://github.com/Pradnyadange/AIgit",
+    "commit_sha": "162844e8355c8f523f3487aafa2b83d0cafee68f",
+    "python_version": "3.12.10"
+  },
+  "maintenance_problem": "Dependency 'uvicorn' action=no_action: healthy and current",
+  "dependency": {
+    "name": "uvicorn",
+    "declared_specifier": ">=0.27.0",
+    "declared_in": [
+      "requirements.txt",
+      "pyproject.toml"
+    ],
+    "scope": "runtime",
+    "required_by": [
+      "fastapi",
+      "litellm",
+      "ddgs",
+      "mcp",
+      "sse-starlette",
+      "ag2",
+      "monocle-apptrace"
+    ]
+  },
+  "observed": {
+    "risk_indicators": [
+      {
+        "id": "days_since_release",
+        "value": 0,
+        "source_url": "https://pypi.org/pypi/uvicorn/json",
+        "fetched_at": "2026-12-14T16:12:52.004439+00:00"
+      },
+      {
+        "id": "yanked",
+        "value": false,
+        "source_url": "https://pypi.org/pypi/uvicorn/json",
+        "fetched_at": "2026-12-14T16:12:52.004439+00:00"
+      }
+    ],
+    "scan": {
+      "files_scanned": 403,
+      "dynamic_imports": [
+        "gpt_researcher/llm_provider/generic/base.py:419 (importlib.import_module)",
+        "tests/backend/test_report_chat_route_uniqueness.py:29 (importlib.import_module)",
+        "tests/test_report_generation_available_images.py:38 (__import__)",
+        "tests/test_retriever_requires_scraping.py:128 (importlib.import_module)",
+        "tests/test_websocket_manager.py:75 (importlib.import_module)",
+        "tests/test_websocket_manager.py:80 (importlib.import_module)",
+        "tests/test_websocket_manager.py:84 (importlib.import_module)"
+      ]
+    },
+    "usage_locations": [
+      {
+        "file": "backend/run_server.py",
+        "line": 8,
+        "symbol": "uvicorn",
+        "kind": "import",
+        "covered_by_tests": false
+      },
+      {
+        "file": "backend/run_server.py",
+        "line": 21,
+        "symbol": "run",
+        "kind": "call",
+        "covered_by_tests": false
+      },
+      {
+        "file": "backend/server/app.py",
+        "line": 962,
+        "symbol": "uvicorn",
+        "kind": "import",
+        "covered_by_tests": false
+      },
+      {
+        "file": "backend/server/app.py",
+        "line": 963,
+        "symbol": "run",
+        "kind": "call",
+        "covered_by_tests": false
+      },
+      {
+        "file": "main.py",
+        "line": 34,
+        "symbol": "uvicorn",
+        "kind": "import",
+        "covered_by_tests": false
+      },
+      {
+        "file": "main.py",
+        "line": 37,
+        "symbol": "run",
+        "kind": "call",
+        "covered_by_tests": false
+      }
+    ],
+    "test_results": {
+      "baseline": {
+        "passed": 0,
+        "failed": 0,
+        "junit_path": "n/a"
+      },
+      "candidate": {
+        "passed": 0,
+        "failed": 0,
+        "junit_path": "n/a"
+      },
+      "new_failures": [],
+      "pip_check": {
+        "baseline": "Tests not run in static analyze mode.",
+        "candidate": "Tests not run in static analyze mode."
+      }
+    },
+    "evidence": [],
+    "trust_check": {
+      "skipped": true,
+      "needs_human_review": false
+    },
+    "secret_redactions_count": 0
+  },
+  "ai_generated": {
+    "proposed_replacement": {
+      "name": "no_model_call",
+      "type": "stdlib"
+    },
+    "migration_steps": [],
+    "suggested_tests": [],
+    "gap_analysis": [
+      "No model call needed: action=no_action. healthy and current"
+    ],
+    "provenance": {
+      "provider": "action_decision",
+      "model_id": "none",
+      "model_license_name": "N/A",
+      "model_card_url": "N/A",
+      "prompt_sha256": "N/A",
+      "raw_response_path": "N/A",
+      "secret_redactions_count": 0,
+      "trust_check": {
+        "skipped": true,
+        "needs_human_review": false
+      },
+      "validation": {
+        "passed": true,
+        "api_coverage": 1.0,
+        "rejected_candidates": []
+      }
+    }
+  },
+  "status": "no_action",
+  "status_reason": "healthy_no_action",
+  "limitations": [
+    "Static analysis mode only: test execution not run.",
+    "Public repositories and Python projects only.",
+    "Small models can propose weak replacements; validation gate determines acceptance."
+  ]
+}

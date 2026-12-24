@@ -1,0 +1,16 @@
+{
+  "proposed_replacement": {
+    "name": "pyhtmldocx",
+    "type": "pypi"
+  },
+  "migration_steps": [
+    "Update the import to use `pyhtmldocx` instead of `htmldocx`. This involves changing the import statement in all relevant files.",
+    "Test to ensure that the function and method calls in the `backend/utils.py` and `multi_agents/agents/utils/file_formats.py` files are working with the updated `pyhtmldocx` package."
+  ],
+  "suggested_tests": [
+    "Test the functionality of the function and method calls related to `htmldocx` in both files."
+  ],
+  "gap_analysis": [
+    "No gap analysis is required as the replacement of `htmldocx` with `pyhtmldocx` is based on the exact usage call sites in the code. However, ensuring compatibility across different system configurations and testing for potential edge cases can be beneficial."
+  ]
+}

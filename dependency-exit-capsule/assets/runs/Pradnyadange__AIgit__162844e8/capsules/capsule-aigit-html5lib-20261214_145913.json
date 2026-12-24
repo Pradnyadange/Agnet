@@ -1,0 +1,161 @@
+{
+  "schema_version": "2.0.0",
+  "capsule_id": "capsule-aigit-html5lib-20261214_145913",
+  "generated_at": "2026-12-14T14:59:13.611044+00:00",
+  "capsule_type": "unused_dependency",
+  "action": "replace",
+  "action_reason": "deprecation signal in PyPI description or classifiers",
+  "target_repo": {
+    "name": "AIgit",
+    "url": "https://github.com/Pradnyadange/AIgit",
+    "commit_sha": "162844e8355c8f523f3487aafa2b83d0cafee68f",
+    "python_version": "3.12.10"
+  },
+  "maintenance_problem": "Dependency 'html5lib' analyzed during static risk triage. Action: replace. deprecation signal in PyPI description or classifiers",
+  "dependency": {
+    "name": "html5lib",
+    "declared_specifier": ">=1.1",
+    "declared_in": [
+      "pyproject.toml"
+    ],
+    "scope": "runtime",
+    "required_by": [
+      "beautifulsoup4",
+      "unstructured",
+      "lxml",
+      "pandas"
+    ]
+  },
+  "observed": {
+    "risk_indicators": [
+      {
+        "id": "days_since_release",
+        "value": 2365,
+        "source_url": "https://pypi.org/pypi/html5lib/json",
+        "fetched_at": "2026-12-14T14:57:20.095503+00:00"
+      },
+      {
+        "id": "yanked",
+        "value": false,
+        "source_url": "https://pypi.org/pypi/html5lib/json",
+        "fetched_at": "2026-12-14T14:57:20.095503+00:00"
+      }
+    ],
+    "scan": {
+      "files_scanned": 403,
+      "dynamic_imports": [
+        "gpt_researcher/llm_provider/generic/base.py:419 (importlib.import_module)",
+        "tests/backend/test_report_chat_route_uniqueness.py:29 (importlib.import_module)",
+        "tests/test_report_generation_available_images.py:38 (__import__)",
+        "tests/test_retriever_requires_scraping.py:128 (importlib.import_module)",
+        "tests/test_websocket_manager.py:75 (importlib.import_module)",
+        "tests/test_websocket_manager.py:80 (importlib.import_module)",
+        "tests/test_websocket_manager.py:84 (importlib.import_module)"
+      ]
+    },
+    "usage_locations": [],
+    "test_results": {
+      "baseline": {
+        "passed": 0,
+        "failed": 0,
+        "junit_path": "n/a"
+      },
+      "candidate": {
+        "passed": 0,
+        "failed": 0,
+        "junit_path": "n/a"
+      },
+      "new_failures": [],
+      "pip_check": {
+        "baseline": "Tests not run in static analyze mode.",
+        "candidate": "Tests not run in static analyze mode."
+      }
+    },
+    "evidence": [
+      {
+        "path": "assets/runs/Pradnyadange__AIgit__162844e8/evidence/html5lib_raw_model_response.json",
+        "sha256": "9ad9c9e10bc6c220da65494ef86d8421756f10e8591fb5c7d056650b81e3c0a2",
+        "command": "ollama run gemma2:2b",
+        "exit_code": 0,
+        "captured_at": "2026-12-14T14:59:13.611044+00:00"
+      }
+    ],
+    "trust_check": {
+      "skipped": false,
+      "candidate_name": "httpx",
+      "candidate_type": "pypi",
+      "first_release_date": "2019-07-19T14:23:35.015278Z",
+      "release_count": 78,
+      "last_release_date": "2026-11-26T15:58:37.028107Z",
+      "project_urls": {
+        "Changelog": "https://github.com/encode/httpx/blob/master/CHANGELOG.md",
+        "Documentation": "https://www.python-httpx.org",
+        "Homepage": "https://github.com/encode/httpx",
+        "Source": "https://github.com/encode/httpx"
+      },
+      "has_source_repo_url": true,
+      "min_edit_distance_to_popular": 3,
+      "closest_popular_package": "attrs",
+      "needs_human_review": false,
+      "reasons": []
+    },
+    "secret_redactions_count": 0
+  },
+  "ai_generated": {
+    "proposed_replacement": {
+      "name": "httpx",
+      "type": "pypi"
+    },
+    "migration_steps": [
+      "Upgrade to version 0.2.0 of `httpx` or newer.",
+      "For compatibility with legacy code, the migration process should include a test suite and refactor the code to use the new features.",
+      "Review the new API documentation of `httpx` to ensure it aligns with the desired functionality."
+    ],
+    "suggested_tests": [
+      "Test the functionality of the `httpx` library with a diverse set of examples to ensure it handles all the existing functionality of `html5lib`."
+    ],
+    "gap_analysis": [
+      "Ensure that the new `httpx` library handles all the existing functionality of `html5lib` in terms of input/output, error handling, and data manipulation."
+    ],
+    "provenance": {
+      "provider": "ollama",
+      "model_id": "gemma2:2b",
+      "model_license_name": "Gemma Terms of Use ",
+      "model_card_url": "https://ollama.com/library/gemma2",
+      "prompt_sha256": "f710313fe1ba913683cbf8c2d76166de4c745a35b3cd6d66c2e25514fe1cd50c",
+      "raw_response_path": "assets/runs/Pradnyadange__AIgit__162844e8/evidence/html5lib_raw_model_response.json",
+      "secret_redactions_count": 0,
+      "trust_check": {
+        "skipped": false,
+        "candidate_name": "httpx",
+        "candidate_type": "pypi",
+        "first_release_date": "2019-07-19T14:23:35.015278Z",
+        "release_count": 78,
+        "last_release_date": "2026-11-26T15:58:37.028107Z",
+        "project_urls": {
+          "Changelog": "https://github.com/encode/httpx/blob/master/CHANGELOG.md",
+          "Documentation": "https://www.python-httpx.org",
+          "Homepage": "https://github.com/encode/httpx",
+          "Source": "https://github.com/encode/httpx"
+        },
+        "has_source_repo_url": true,
+        "min_edit_distance_to_popular": 3,
+        "closest_popular_package": "attrs",
+        "needs_human_review": false,
+        "reasons": []
+      },
+      "validation": {
+        "passed": true,
+        "api_coverage": 1.0,
+        "rejected_candidates": []
+      }
+    }
+  },
+  "status": "not_run",
+  "status_reason": "archived_or_deprecated",
+  "limitations": [
+    "Static analysis mode only: test execution not run.",
+    "Public repositories and Python projects only.",
+    "Small models can propose weak replacements; validation gate determines acceptance."
+  ]
+}

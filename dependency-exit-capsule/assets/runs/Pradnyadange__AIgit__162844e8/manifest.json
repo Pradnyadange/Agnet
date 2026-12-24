@@ -1,0 +1,30 @@
+{
+  "manifest_version": "1.0",
+  "run_id": "Pradnyadange__AIgit__162844e8",
+  "generated_at": "2026-12-14T17:01:28.653391+00:00",
+  "files": {
+    "assets/runs/Pradnyadange__AIgit__162844e8/capsules/capsule-aigit-docopt-20261214_145836.json": "e18ecb9376906412de29cf6d5a16a4251f5e4e4021148acfebba6395b7874ea9",
+    "assets/runs/Pradnyadange__AIgit__162844e8/capsules/capsule-aigit-fastapi-20261214_161306.json": "fe35a539ce4d6b92852b323be4605e8b61b96ede1995588fcded75683a4e15a6",
+    "assets/runs/Pradnyadange__AIgit__162844e8/capsules/capsule-aigit-html5lib-20261214_145913.json": "701ff0f9997a0f24bfbf7e1ca48a2b59dd6cbd455e7c47d7a94d21a2eac96d86",
+    "assets/runs/Pradnyadange__AIgit__162844e8/capsules/capsule-aigit-htmldocx-20261214_164034.json": "68d1037b1c6cc23fa5417291168c8dca95b059ea451a9cb93be813fe2fc23414",
+    "assets/runs/Pradnyadange__AIgit__162844e8/capsules/capsule-aigit-langdetect-20261214_163956.json": "65a39ca746bd6ee3b1b4fbbe7b9bff2c5873e83d25e668ac82f4385b85385999",
+    "assets/runs/Pradnyadange__AIgit__162844e8/capsules/capsule-aigit-pytest-20261214_170128.json": "e757ae6bbd31e9700656c37c20a0ebbd75f3aa731d2cfd737fdd97b78f2c71d1",
+    "assets/runs/Pradnyadange__AIgit__162844e8/capsules/capsule-aigit-sgmllib3k-20261214_145804.json": "40f0f5c397fe81ad0c741d493b1a8d241ddb28da80a00159301992c05d0366ce",
+    "assets/runs/Pradnyadange__AIgit__162844e8/capsules/capsule-aigit-uvicorn-20261214_161316.json": "dd596e84018ebca8740769ef7ae61b9ea74e54bdf83e46ba78b5767d0996e0ee",
+    "assets/runs/Pradnyadange__AIgit__162844e8/evidence/docopt_raw_model_response.json": "9635b547667c667d589439700859889432ca6c59aa26f6a787ec661aaaa432ed",
+    "assets/runs/Pradnyadange__AIgit__162844e8/evidence/html5lib_raw_model_response.json": "9ad9c9e10bc6c220da65494ef86d8421756f10e8591fb5c7d056650b81e3c0a2",
+    "assets/runs/Pradnyadange__AIgit__162844e8/evidence/htmldocx_raw_model_response.json": "bf0218ff858bc1d868342cd51ed5d02f0674b4a2036067d1182120b78418937e",
+    "assets/runs/Pradnyadange__AIgit__162844e8/evidence/langdetect_raw_model_response.json": "15159d0ea3a893f85b3df9197421246eaee9e4642aeca1a430df9c6736e923f2",
+    "assets/runs/Pradnyadange__AIgit__162844e8/evidence/sgmllib3k_raw_model_response.json": "41016245b756c50a492f761820e6450bb086bf778acd74f944804cfac6f84d03",
+    "assets/runs/Pradnyadange__AIgit__162844e8/scan.json": "0ca5854a24e607dd2003025cbc81833fbf3cc46780f7de06799f7969b122c9e9",
+    "assets/runs/Pradnyadange__AIgit__162844e8/usage_docopt.json": "29b48c9ab8a8df343b299c75cb4d23aeb34d7ae03cfd9d56926f5062df08e916",
+    "assets/runs/Pradnyadange__AIgit__162844e8/usage_fastapi.json": "5aec56e495bc13a6c7e63d28bc434a1fbc8eb69ccdbbe925f73815dbe97e648d",
+    "assets/runs/Pradnyadange__AIgit__162844e8/usage_html5lib.json": "32562734c7bab2e28c3c0dce5e1ff90d20d880eeee1384e936f0370c6559c9b4",
+    "assets/runs/Pradnyadange__AIgit__162844e8/usage_htmldocx.json": "20b4359551cf2eb2d1ea858c068848bb31b2cc1db4f291528403278c05a2eed4",
+    "assets/runs/Pradnyadange__AIgit__162844e8/usage_langdetect.json": "746074a1390e9b2f3c203b8007cc7e6431f81f7e665e775c2e7bbf200d2ea4fa",
+    "assets/runs/Pradnyadange__AIgit__162844e8/usage_pydantic.json": "a37b60874e503a1ad89205646e4ce696a020b45bddf01ebcb9302814aadd48fb",
+    "assets/runs/Pradnyadange__AIgit__162844e8/usage_pytest.json": "9854d6f49d6502d7abe62eff6ec8ac8254d25d771fad60cb836e7925335e53c7",
+    "assets/runs/Pradnyadange__AIgit__162844e8/usage_sgmllib3k.json": "e4166aa2dd5102fc601ceeb6c9a0f6f539334565bdb2ba94a97b5e2ad6cd758b",
+    "assets/runs/Pradnyadange__AIgit__162844e8/usage_uvicorn.json": "521c80159a8ec1ec628dce802109b4c80e6beffa9125e672cd2da34691994296"
+  }
+}

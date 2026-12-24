@@ -2,11 +2,9 @@
 
 **Hackathon Track 2 (Maintenance Agent Skill) | Repository: H26_Softerror_TrustLedger | Primary test target: [LinkWatch](https://github.com/rishrek/LinkWatch)**
 
-A reusable Agent Skill (plus a local viewer) that helps a maintainer prepare to stop using a risky dependency. It finds dependencies that look risky, shows exactly where they are used, asks an open-weight model for a suggestion, checks that suggestion with automated gates, and (for repositories you trust) runs the repo's own tests with the old and the new version. Everything is written to a **Dependency Exit Capsule** that keeps what was **observed** apart from what the **AI suggested**.
+A reusable Agent Skill (plus a deployable Streamlit web viewer) that helps a maintainer prepare to stop using a risky dependency. It finds dependencies that look risky, shows exactly where they are used, asks an open-weight model for a suggestion, checks that suggestion with automated gates, and (for repositories you trust) runs the repo's own tests and behavior equivalence probes with the old and the new version. Everything is written to a **Dependency Exit Capsule** that keeps what was **observed** apart from what the **AI suggested**.
 
 > The model suggests. Scripts and test runs decide. Anything the AI wrote is labelled AI-GENERATED and is never counted as proof.
-
-**Reading this README:** items tagged **(Phase 2)** describe the second round of work. They are listed as *pending verification* in [Implementation status](#implementation-status) until a recorded run and tests exist for them.
 
 ## Contents
 
@@ -17,6 +15,7 @@ A reusable Agent Skill (plus a local viewer) that helps a maintainer prepare to 
 - [Implementation status](#implementation-status)
 - [Results on LinkWatch](#results-on-linkwatch)
 - [Quick start](#quick-start)
+- [Deployment, Rate Limits & Cost Safety](#deployment-rate-limits--cost-safety)
 - [Viewer](#viewer)
 - [Analyzing other repositories](#analyzing-other-repositories)
 - [Run folders, labels and large repositories (Phase 2)](#run-folders-labels-and-large-repositories-phase-2)
@@ -36,11 +35,14 @@ parse_dependencies.py --> requirements*.txt, pyproject.toml, setup.cfg
 scan_risk.py -----------> risk indicators from PyPI (GitHub optional)      [observed]
 import_mapper.py -------> import names for each package (from its wheel)   [observed]
 map_usage.py -----------> imports and call sites with file:line (ast)      [observed]
-(Phase 2) action step --> replace / upgrade / remove / no_action           [observed data + policy file]
+action_decision.py -----> replace / upgrade / remove / no_action           [observed data + policy file]
 propose_replacement.py -> model proposal + validation gates                [AI-generated, then checked]
 run_diff_tests.py ------> baseline vs candidate tests (tested mode)        [observed]
+equivalence_check.py ---> fixed-template API probes (tested mode)          [observed]
 build_capsule.py -------> schema-validated capsule JSON + Markdown         [both, kept separate]
+export_capsule.py ------> change.patch, pr_description.md, commit_message  [maintainer exports]
 verify_capsule.py ------> SHA-256 manifest check                           [observed]
+supabase_store.py ------> optional Supabase sync (runs & capsules tables)  [optional persistence]
    |
    v
 assets/runs/<owner>__<repo>__<sha>/  -->  Viewer (reads files only)
@@ -54,7 +56,7 @@ assets/runs/<owner>__<repo>__<sha>/  -->  Viewer (reads files only)
 - PyPI candidates must exist on PyPI.
 - **API coverage:** the candidate must provide the symbols the repo actually uses (for example `user_cache_dir`). A candidate that lacks one is rejected.
 - **Replacement trust check:** first release date, release count, project links and name similarity to popular packages are recorded, and weak candidates are flagged for human review.
-- **(Phase 2) Python-version gate:** a candidate's minimum Python version is compared with the target's `requires-python` and classifiers. For example, `tomllib` needs Python 3.11 or newer, so it is marked incompatible for a project that supports older versions. Minimum versions for standard-library modules come from a labelled data file; PyPI candidates use `requires_python` from PyPI.
+- **Python-version gate:** a candidate's minimum Python version is compared with the target's `requires-python` and classifiers. For example, `tomllib` needs Python 3.11 or newer, so it is marked incompatible for a project that supports older versions. Minimum versions for standard-library modules come from `references/stdlib_introduced.json`; PyPI candidates use `requires_python` from PyPI.
 - Repository text (README, comments, code) is treated as untrusted data in prompts. Model output is only parsed as JSON and checked by the gates; nothing the model returns is executed.
 - Common secret patterns are redacted before any text is put into a prompt.
 
@@ -64,7 +66,7 @@ If no candidate passes, the capsule says `no_valid_proposal`. The tool never inv
 
 | Kind | Examples | Source | Label |
 |---|---|---|---|
-| Observed | Release dates, usage locations, test counts, `pip check`, coverage, file hashes | PyPI/GitHub APIs, `ast`, pytest junit XML, command output | OBSERVED |
+| Observed | Release dates, usage locations, test counts, `pip check`, coverage, equivalence probes, file hashes | PyPI/GitHub APIs, `ast`, pytest junit XML, command output | OBSERVED |
 | AI-generated | Replacement choice, migration steps, suggested tests, gap explanations | Open-weight model, saved with prompt hash and raw response | AI-GENERATED |
 | Rule-based | Offline fallback suggestions from a data file | `references/known_migrations.json`, only with `--offline` | RULE-BASED |
 
@@ -90,20 +92,21 @@ Not every old dependency should be replaced. Before any model call, each depende
 
 | Status | Meaning |
 |---|---|
-| `verified` | Tests ran: baseline and candidate pass, no new failures, `pip check` clean, API coverage complete, every changed call site covered by a passing test |
-| `unverified` | Tests ran and pass, but some changed call sites are not covered or API coverage is incomplete |
+| `verified` | Tests ran: baseline and candidate pass, no new failures, `pip check` clean, API coverage complete, every changed call site covered by a passing test, equivalence probes pass |
+| `unverified` | Tests ran and pass, but some changed call sites are not covered, API coverage is incomplete, or behavior equivalence differs (`behavior_differs`) |
 | `not_run` | Tests were not executed (for example static analysis of an external repository) |
 | `not_testable` | Tests cannot be installed or run, or cannot exercise the change |
 | `no_valid_proposal` | Every candidate was rejected by the gates |
+| `no_action` | Dependency is healthy/current or dev-scope without deprecation |
 | `failed` | The change introduced new test failures or broke `pip check` |
 
 `verified` always means "verified for the repository's existing tests, in a copy, on the recorded OS and Python version". The original repository is never modified.
 
-**(Phase 2) Status reasons.** Every capsule carries a machine-readable `status_reason`, shown next to the badge: `tests_not_executed`, `gate_rejected`, `no_usage_found`, `required_by_other_dependency`, `healthy_no_action`, `not_on_pypi`, `tests_cannot_exercise_change`, `coverage_incomplete`.
+**Status reasons.** Every capsule carries a machine-readable `status_reason`, shown next to the badge: `tests_passed_clean`, `tests_not_executed`, `gate_rejected`, `no_usage_found`, `required_by_other_dependency`, `healthy_no_action`, `not_on_pypi`, `tests_cannot_exercise_change`, `coverage_incomplete`, `behavior_differs`, `new_test_failures`.
 
-**(Phase 2) Static runs** pass "tests not executed" to the status rules, so they produce `not_run` or `no_valid_proposal`, never `unverified`, `not_testable`, `verified` or `failed`.
+**Static runs** pass `tests_executed=false` to the status rules, so they produce `not_run`, `no_valid_proposal`, or `no_action`—never `unverified`, `not_testable`, `verified`, or `failed`.
 
-### Showing failures (Phase 2)
+### Showing failures
 
 A tool that never says no is not trustworthy, so rejections are shown as first-class evidence:
 
@@ -127,21 +130,23 @@ The Overview shows three separate cards (capsules failed, candidates rejected by
 | SHA-256 integrity manifest and `verify_capsule.py` | Working |
 | Viewer tabs: Analyze, Overview, Capsule, Blast radius, Test proof, Integrity, About | Working |
 | GitHub URL and ZIP intake in static mode | Working |
-| (Phase 2) Static runs produce `not_run` / `no_valid_proposal`; status reasons | Pending verification |
-| (Phase 2) One capsule per dependency per run; older copies archived | Pending verification |
-| (Phase 2) Action step (replace, upgrade, remove, no action) and `risk_policy.json` | Pending verification |
-| (Phase 2) Non-Python reference scan and `required_by` check before `remove` | Pending verification |
-| (Phase 2) Python-version compatibility gate | Pending verification |
-| (Phase 2) Rejected-by-tests and rejected-by-gate tables; `failed` fixture demo | Pending verification |
-| (Phase 2) `run.json` metadata, run labels in UTC, corrected run summary | Pending verification |
-| (Phase 2) "Analyze all dependencies", time estimate, resume and stop | Pending verification |
+| Static runs produce `not_run` / `no_valid_proposal` / `no_action`; status reasons | Working |
+| One capsule per dependency per run; older copies archived | Working |
+| Action step (`replace`, `upgrade`, `remove`, `no_action`) and `risk_policy.json` | Working |
+| Non-Python reference scan and `required_by` check before `remove` | Working |
+| Python-version compatibility gate (`references/stdlib_introduced.json` & PyPI) | Working |
+| Rejected-by-tests and rejected-by-gate tables; `failed` fixture demo | Working |
+| `run.json` metadata, run labels in UTC, corrected run summary | Working |
+| "Analyze all dependencies", time estimate, resume and stop | Working |
+| Maintainer exports (`change.patch`, `pr_description.md`, `commit_message.txt`) | Working |
+| Behavior (equivalence) probes (`scripts/equivalence_check.py`) | Working |
+| Optional Supabase persistence (`scripts/supabase_store.py`) | Working |
 | Running an external repository's tests in a Docker sandbox | Not built |
-| Equivalence checks of old vs new library outputs | Not built |
 | Non-Python ecosystems | Not built |
 | Auto-merge or pull-request creation | Not built |
 | Signed capsules (hashes only) | Not built |
 
-The tool's own test suite last ran at 25 passed (`python -m pytest -q`) before Phase 2 work began.
+The tool's own test suite passes at **38 passed** (`python -m pytest -q`).
 
 ## Results on LinkWatch
 
@@ -157,13 +162,17 @@ LinkWatch is the trusted test target. A tested run (Python 3.12.10, Windows, fre
 | Upgrade Jinja2 to 3.1.6 | clean | 10 | 0 |
 | **The model's own proposal: MarkupSafe 2.1.1** | clean | **9** | **1** |
 
-The model's proposal was tested and **rejected by the test run**: 2.1.1 still lacks the removed function. The capsule records the model's claims next to the evidence for and against each one. Capping MarkupSafe and upgrading Jinja2 are both presented as options with their trade-offs, and the maintainer chooses. An earlier HTML comparison found identical rendered output between the capped and the upgraded environments for the data used by the test.
+The model's proposal was tested and **rejected by the test run**: 2.1.1 still lacks the removed function. The capsule records the model's claims next to the evidence for and against each one. Capping MarkupSafe and upgrading Jinja2 are both presented as options with their trade-offs, and the maintainer chooses.
+
+**Equivalence checks** on `20261023_232609/`:
+- `appdirs` → `platformdirs` (`linkwatch/cache.py:10`): **`EQUAL`** (`str` cache path identical)
+- `toml` → `tomllib` (`linkwatch/config.py:37`): **`EQUAL`** (`dict` parsed from `sites.toml` identical)
 
 **Model evaluation** (`llama3.1:8b` via Ollama, 3 runs per dependency, 9 calls, about 30 to 80 seconds each): 9 of 9 responses were valid JSON and 8 of 9 passed the gate. One `appdirs` run proposed `pathlib`, which was rejected because it has no `user_cache_dir`. The model agreed with itself on 3 of 3 runs for `nose` and 2 of 3 for `appdirs` and `toml`.
 
-**Static analysis cannot see this kind of failure.** The Jinja2/MarkupSafe break only appeared when the tests ran, which is why tested runs are kept for repositories you trust.
+**Static analysis cannot see runtime incompatibilities.** The Jinja2/MarkupSafe break only appeared when the tests ran, which is why tested runs are kept for repositories you trust.
 
-Raw responses, prompt hashes, junit files and hashes are in the run folder. These numbers come from the recorded runs, so re-run and compare before citing them elsewhere.
+Raw responses, prompt hashes, junit files and hashes are in the run folder.
 
 ## Quick start
 
@@ -172,8 +181,8 @@ Raw responses, prompt hashes, junit files and hashes are in the run folder. Thes
 Requires Python 3.12 and (for local models) [Ollama](https://ollama.com).
 
 ```bash
-git clone https://github.com/Pradnyadange/H26_Softerror_TrustLedger.git
-cd H26_Softerror_TrustLedger/dependency-exit-capsule
+git clone https://github.com/Pradnyadange/Agnet.git
+cd Agnet/dependency-exit-capsule
 python -m venv .venv          # use Python 3.12
 # Windows: .\.venv\Scripts\Activate.ps1      macOS/Linux: source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -181,14 +190,20 @@ python -m pip install -r requirements.txt
 
 ### 2. Run the pipeline on a repository
 
-All commands are run from `dependency-exit-capsule/`. A model ID is required; the tool does not choose one for you.
+All commands are run from `dependency-exit-capsule/`. A `--model-id` (or `--offline`) is required.
 
 ```bash
 ollama list                                   # see installed models
-python scripts/run_pipeline.py --repo-url https://github.com/rishrek/LinkWatch --top 3 --model-id llama3.1:8b
+python scripts/run_pipeline.py --repo-url https://github.com/rishrek/LinkWatch --all-deps --provider ollama --model-id llama3.1:8b
 ```
 
-Run `python scripts/run_pipeline.py --help` for all options, including how to select every dependency instead of the top N. A run is written to `assets/runs/<owner>__<repo>__<sha>/`. If the same repository, commit, model and settings were already analysed, the saved run is reused and shown as a saved run.
+Or run offline using the rule-based knowledge base:
+
+```bash
+python scripts/run_pipeline.py --repo-url https://github.com/rishrek/LinkWatch --all-deps --offline
+```
+
+Run `python scripts/run_pipeline.py --help` for all options (`--top-n`, `--selected-deps`, `--out-base`, `--cache-check-only`). A run is written to `assets/runs/<owner>__<repo>__<sha>/`.
 
 Individual steps can also be run by hand:
 
@@ -199,22 +214,17 @@ python scripts/propose_replacement.py --dep <name> --usage-file assets/usage_<na
        --provider ollama --model-id <model> --out assets/proposal_<name>.json
 python scripts/run_diff_tests.py --repo <path> --proposal assets/proposal_<name>.json --out assets/diff_<name>.json
 python scripts/build_capsule.py --dep <name> --out assets/capsules/
+python scripts/export_capsule.py --run-dir assets/runs/<run>
 python scripts/verify_capsule.py assets/runs/<run>/manifest.json
-```
-
-Offline, rule-based suggestions are available only on request and are labelled RULE-BASED in the capsule:
-
-```bash
-python scripts/propose_replacement.py --dep <name> --usage-file assets/usage_<name>.json --offline --out assets/proposal_<name>.json
 ```
 
 ### 3. Start the viewer
 
 ```bash
-python -m streamlit run app.py
+streamlit run app.py
 ```
 
-Open `http://localhost:8501`. The server binds to localhost.
+Open `http://localhost:8501`.
 
 ### 4. Run the tool's own tests
 
@@ -228,22 +238,42 @@ python -m pytest -q
 |---|---|
 | `GITHUB_TOKEN` | Raises GitHub API rate limits for the risk scan. If missing or limited, indicators are recorded as "unavailable" |
 | `DEC_ACCESS_CODE` | If set, the viewer asks for this code before showing anything. If unset, the viewer runs normally. There are no user accounts |
+| `SUPABASE_URL` | Optional Supabase project URL for persisting runs and capsules |
+| `SUPABASE_KEY` | Optional Supabase service/API key (read from env only, never committed) |
 
 API keys for hosted providers are read from environment variables and are never written to files, logs or capsules.
+
+## Deployment, Rate Limits & Cost Safety
+
+- **Deployable Web Service (Render / Cloud)**:
+  - **Branch**: `master`
+  - **Build Command**: `pip install -r dependency-exit-capsule/requirements.txt`
+  - **Start Command**:
+    ```bash
+    cd dependency-exit-capsule && streamlit run app.py --server.headless true --server.address 0.0.0.0 --server.port $PORT
+    ```
+- **Optional Supabase Persistence**:
+  - Run `dependency-exit-capsule/references/supabase_schema.sql` in your Supabase SQL Editor to create `public.runs` and `public.capsules`.
+  - Set `SUPABASE_URL` and `SUPABASE_KEY` in environment variables (`.env` locally, or Render **Environment** tab). When unset, the app runs cleanly using local `assets/runs/` JSON storage.
+- **API Keys & Secrets**:
+  - Never commit API keys or `.env` files (`.env` is gitignored). Optional tokens (`GITHUB_TOKEN`, `SUPABASE_URL`, `SUPABASE_KEY`) are read from environment variables only, and secrets are redacted from prompts and logs.
+- **Rate Limits & No Surprise Charges**:
+  - PyPI lookups are bounded (`pypi_max_workers: 8`, `pypi_retry_attempts: 3`, `pypi_backoff_seconds: 1.5`) and dependency analysis is capped at `max_dependencies_hard: 100` in `dependency-exit-capsule/references/risk_policy.json`.
+  - Default inference uses local Ollama or `--offline` rule-based fallback, so no paid cloud API calls are made unless explicitly configured.
 
 ## Viewer
 
 | Tab | What it shows |
 |---|---|
-| Analyze | GitHub URL or ZIP input, dependency scan and selection, model choice (from `ollama list`), live progress |
-| Overview | Run summary, counts for every status, and one row per dependency with its action, status and reason |
-| Capsule | OBSERVED column (indicators, usage, tests) next to AI-GENERATED column (proposal, steps, provenance); "rejected by the gate" table |
-| Blast radius | Import graph with the selected dependency, its direct importers and downstream files |
+| Analyze | GitHub URL or ZIP input, dependency scan and selection, model choice (from `ollama list`) or offline mode, live progress |
+| Overview | Run summary, counts for every status, failure visibility cards, and one row per dependency with its action, status and reason |
+| Capsule | OBSERVED column (indicators, usage, equivalence probes, tests) next to AI-GENERATED column (proposal, steps, provenance), "rejected by the gate" table, and Maintainer Export downloads |
+| Blast radius | Interactive AST usage graph for the active dependency with summary cards and legend |
 | Test proof | Baseline vs candidate counts, `pip check`, new failures, per-test diff; "rejected by tests" table |
-| Integrity | Expected vs current SHA-256 for capsules and evidence |
+| Integrity | Expected vs current SHA-256 for capsules, exports, and evidence |
 | About | Model information, privacy note, risk policy thresholds and the status table |
 
-The header badge says **LIVE RUN** only for a run started in the current session and **SAVED RUN** (with a UTC time) otherwise. The viewer reads capsule files and contains no analysis logic of its own.
+The header badge says **LIVE RUN** only for a run started in the current session and **SAVED RUN** (with a UTC time) otherwise.
 
 ## Analyzing other repositories
 
@@ -303,8 +333,8 @@ Hosted providers (any OpenAI-compatible API) are supported through the same clie
 - `pip check` cannot detect every incompatibility (it was clean at baseline although a test failed).
 - Static runs of external repositories cannot prove that a replacement works, and cannot see failures that only appear at run time. They show usage, risk indicators and a checked suggestion.
 - "Days since latest release" is an indicator, not proof that a project is abandoned. Healthy packages can be old.
-- A passing test and a matching API name do not prove identical behaviour. Equivalence checks of old and new outputs are not built.
-- Small local models can suggest weak replacements. The gates and tests decide what is accepted, not the model.
+- A passing test and a matching API name do not prove identical behaviour. Equivalence probes only check call sites with literal or in-repo file-path arguments in tested mode.
+- Small local models can suggest weak replacements (for example, an automated Hermes Agent + `llama3.1:8b` trial on Windows stalled on tool calling). The gates and tests decide what is accepted, not the model.
 - Python only. Public repositories only.
 - SHA-256 hashes detect changes made after a capsule was generated. They are not signatures, so someone who can edit both a file and the manifest can defeat them.
 - Security vulnerabilities are out of scope by design, and the tool does not rank or decide by them.
@@ -315,19 +345,23 @@ Hosted providers (any OpenAI-compatible API) are supported through the same clie
 .
 ├── README.md
 ├── LICENSE
-├── THIRD_PARTY_NOTICES.md
 ├── .gitignore
 └── dependency-exit-capsule/        the Agent Skill (self-contained)
     ├── SKILL.md                    skill description and exact commands
+    ├── THIRD_PARTY_NOTICES.md      pip-licenses + front-end/model notices
     ├── app.py                      viewer entry point
     ├── viewer/                     viewer modules (data loading, components, graph)
     ├── static/                     bundled front-end assets
     ├── scripts/                    fetch_repo, parse_dependencies, import_mapper,
-    │                               scan_risk, map_usage, propose_replacement, llm_client,
-    │                               run_diff_tests, build_capsule, verify_capsule,
-    │                               run_pipeline, common
-    ├── references/                 capsule-schema.json, risk_policy.json and other labelled data files
-    ├── assets/runs/                one folder per run: capsules, evidence, run.json, manifest.json, archive/
+    │                               scan_risk, map_usage, action_decision,
+    │                               propose_replacement, llm_client, run_diff_tests,
+    │                               equivalence_check, build_capsule, export_capsule,
+    │                               verify_capsule, supabase_store, run_pipeline, common
+    ├── references/                 capsule-schema.json, risk_policy.json,
+    │                               stdlib_introduced.json, supabase_schema.sql, patches/
+    ├── docs/                       agent_run/, clean_clone_test.md, demo_script.md
+    ├── assets/runs/                one folder per run: capsules, evidence, exports,
+    │                               run.json, manifest.json, archive/
     ├── tests/                      tool tests and fixtures (including the labelled failing fixture)
     ├── pytest.ini
     └── requirements.txt
@@ -335,4 +369,4 @@ Hosted providers (any OpenAI-compatible API) are supported through the same clie
 
 ## License and third-party notices
 
-This project is released under the license in [`LICENSE`](LICENSE). Third-party libraries, fonts, the graph library and model licenses are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). No datasets are used. LinkWatch (MIT, by rishrek) is used only as a test target and is not included in this repository.
+This project is released under the license in [`LICENSE`](LICENSE). Third-party libraries, fonts, the graph library and model licenses are listed in [`dependency-exit-capsule/THIRD_PARTY_NOTICES.md`](dependency-exit-capsule/THIRD_PARTY_NOTICES.md). No datasets are used. LinkWatch (MIT, by rishrek) is used only as a test target and is not included in this repository.
